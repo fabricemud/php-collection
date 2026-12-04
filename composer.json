@@ -1,0 +1,21 @@
+{
+    "name": "fabricemud/collection",
+    "description": "manipulation collection des données",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Fabricemud\\Collection\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "fabrice mudarhi",
+            "email": "fabricemudarhi@gmail.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=8.4"
+    }
+}

@@ -1,4 +1,5 @@
 <?php
+
 namespace Tests;
 
 use Fabricemud\Collection\Collection;
@@ -52,7 +53,7 @@ class CollectionTest extends TestCase
             'name' => "fabrice",
             "gender" => "male",
             "work" => "Developer",
-            "age" => 18
+            "age" => 18,
         ]);
 
         $this->assertTrue($collection->has('name'));
@@ -66,7 +67,7 @@ class CollectionTest extends TestCase
             'name' => "fabrice",
             "gender" => "male",
             "work" => "Developer",
-            "age" => 18
+            "age" => 18,
         ]);
         $this->assertTrue($collection->in('fabrice'));
         $this->assertTrue($collection->in('male'));
@@ -79,7 +80,7 @@ class CollectionTest extends TestCase
         $collection = new Collection([
             'name' => "fabrice",
             "country" => "DRC",
-            "continent" => "Africa"
+            "continent" => "Africa",
         ]);
 
         $this->assertEquals("DRC", $collection->get('country'));
@@ -93,8 +94,8 @@ class CollectionTest extends TestCase
         $collection = new Collection([
             'driver' => 'mysql',
             'dbname' => 'collection',
-            'dbusername' => 'sudo'
         ]);
+        $collection->set('dbusername', 'sudo');
         $before = $collection->toArray();
 
 
@@ -109,12 +110,12 @@ class CollectionTest extends TestCase
         $this->assertEquals([
             'driver' => 'mysql',
             'dbname' => 'collection',
-            'dbusername' => 'sudo'
+            'dbusername' => 'sudo',
         ], $before);
 
         $this->assertNotEquals([
             'driver' => 'mysql',
-            'dbname' => 'collection'
+            'dbname' => 'collection',
         ], $before);
 
 
@@ -136,11 +137,81 @@ class CollectionTest extends TestCase
 
         $this->assertNotEquals([
             'password' => 'changeMe1234',
-            'charset' => 'utf-8'
+            'charset' => 'utf-8',
         ], $after);
 
         $this->assertTrue($collection->has('password'));
         $this->assertTrue($collection->has('charset'));
+    }
+
+    public function testRemoveSomeItemeInCollection()
+    {
+        $framework = new Collection([
+            "php" => "Laravel",
+            "python" => "Django",
+            "nodejs" => "AdonisJs",
+            "ruby" => "Rails",
+        ]);
+
+        $after = $framework->toArray();
+
+        $this->assertTrue($framework->has('python'));
+
+        $framework->remove('python');
+
+        $this->assertFalse($framework->has('python'));
+
+        $actual = $framework->toArray();
+
+        $framework->remove('vuejs');
+
+        $this->assertEquals($actual, $framework->toArray());
+    }
+
+    public function testGetNumberOfItem()
+    {
+        $coll = new Collection([1, 2, 3, 5, 4, 6]);
+
+        $this->assertEquals(6, $coll->count());
+        $coll[] = 10;
+        $this->assertEquals(7, $coll->count());
+    }
+
+    public function testGetKeysOfItems()
+    {
+        $coll = new Collection([
+            "firstname" => "fabrice",
+            "lastname" => "mud",
+            "age" => 19,
+            "human" => true,
+        ]);
+
+        $this->assertEquals(['firstname', 'lastname', 'age', 'human'], $coll->keys());
+
+        $coll->remove('age');
+
+        $this->assertNotEquals(['firstname', 'lastname', 'age', 'human'], $coll->keys());
+        $this->assertEquals(['firstname', 'lastname', 'human'], $coll->keys());
+    }
+
+
+    public function testGetValuesOfItems()
+    {
+        $coll = new Collection([
+            "firstname" => "fabrice",
+            "lastname" => "mud",
+            "age" => 19,
+            "human" => true,
+        ]);
+
+        $this->assertEquals(['fabrice', 'mud', 19, true], $coll->values());
+        $this->assertNotEquals([
+            "firstname" => "fabrice",
+            "lastname" => "mud",
+            "age" => 19,
+            "human" => true,
+        ], $coll->values());
+
     }
 
 }

@@ -24,9 +24,11 @@
         "php": ">=8.4"
     },
     "require-dev": {
-        "phpunit/phpunit": "*"
+        "phpunit/phpunit": "*",
+        "friendsofphp/php-cs-fixer": "^3.95"
     },
     "scripts": {
-        "test": "vendor/bin/phpunit tests/ --testdox --colors --bootstrap=vendor/autoload.php" 
+        "test": "vendor/bin/phpunit tests/ --testdox --colors --bootstrap=vendor/autoload.php",
+        "cs": "vendor/bin/php-cs-fixer fix --verbose"
     }
 }

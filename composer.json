@@ -8,14 +8,25 @@
             "Fabricemud\\Collection\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
     "authors": [
         {
             "name": "fabrice mudarhi",
             "email": "fabricemudarhi@gmail.com"
         }
     ],
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "require": {
         "php": ">=8.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "*"
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit tests/ --testdox --colors --bootstrap=vendor/autoload.php" 
     }
 }

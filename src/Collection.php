@@ -21,9 +21,9 @@ class Collection implements \ArrayAccess
         return \array_key_exists($key, $this->toArray());
     }
 
-    public function in(mixed $value): bool
+    public function in(mixed $value, bool $strict = false): bool
     {
-        return \in_array($value, $this->toArray());
+        return \in_array($value, $this->toArray(), $strict);
     }
 
     public function get(mixed $key, mixed $default = null): mixed

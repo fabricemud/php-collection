@@ -2,8 +2,18 @@ name: PHPUnit
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      php_version:
+        description: "Version de PHP (vide = toute la matrice)"
+        required: false
+        default: ""
+        type: choice
+        options:
+          - "8.4"
+          - "8.5"
 
 jobs:
   tests:
@@ -12,7 +22,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.2', '8.3']
+        php: ['8.4', '8.5']
+        dependencies: [highest, lowest]
+
+    name: PHP ${{ matrix.php }} (${{ matrix.dependencies }})
+
+    # En lancement manuel, filtre sur la version choisie (si renseignée)
+    if: ${{ inputs.php_version == '' || inputs.php_version == matrix.php }}
 
     steps:
       - uses: actions/checkout@v4
@@ -21,19 +37,14 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: mbstring, intl, pdo_sqlite
+          extensions: mbstring
           coverage: none
           tools: composer
 
-      - name: Cache Composer
-        uses: actions/cache@v4
-        with:
-          path: ~/.composer/cache
-          key: composer-${{ matrix.php }}-${{ hashFiles('**/composer.lock') }}
-          restore-keys: composer-${{ matrix.php }}-
-
       - name: Install dependencies
-        run: composer install --no-interaction --prefer-dist --no-progress
+        uses: ramsey/composer-install@v3
+        with:
+          dependency-versions: ${{ matrix.dependencies }}
 
       - name: Run PHPUnit
         run: vendor/bin/phpunit

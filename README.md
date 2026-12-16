@@ -1,4 +1,5 @@
 # Collection php
+[![tests](https://github.com/fabricemud/php-collection/actions/workflows/test.yml/badge.svg)](https://github.com/fabricemud/php-collection/actions/workflows/test.yml)
 
 Maninpulation des données sous forme de collection
 

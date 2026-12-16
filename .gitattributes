@@ -4,8 +4,8 @@
 /tests/ export-ignore
 /phpunit.xml.dist export-ignore
 /.github export-ignore
-/.gitingore export-ignore
-/ .gitattributes export-ignore
-/ composer.lock export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+composer.lock export-ignore
 .php-cs-fixer.php export-ignore
 .php-cs-fixer.dist.php export-ignore

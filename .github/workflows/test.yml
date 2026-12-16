@@ -24,7 +24,6 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: mbstring, xml, json, ctype, tokenizer # Adaptez selon vos besoins
-          coverage: xdebug # Optionnel, pour la couverture de code
 
       - name: Installation des dépendances Composer
         run: composer install --prefer-dist --no-progress --no-interaction

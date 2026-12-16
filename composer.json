@@ -24,7 +24,7 @@
         "php": ">=8.4"
     },
     "require-dev": {
-        "phpunit/phpunit": "*",
+        "phpunit/phpunit": "^12.5",
         "friendsofphp/php-cs-fixer": "^3.95"
     },
     "scripts": {

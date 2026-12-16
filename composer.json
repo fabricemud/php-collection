@@ -1,6 +1,6 @@
 {
     "name": "fabricemud/collection",
-    "description": "manipulation collection des données",
+    "description": "fata manipulation in a collection class",
     "type": "library",
     "license": "MIT",
     "autoload": {
@@ -20,11 +20,12 @@
         }
     ],
     "minimum-stability": "stable",
+    "prefer-stable": true,
     "require": {
         "php": ">=8.4"
     },
     "require-dev": {
-        "phpunit/phpunit": "^12.5",
+        "phpunit/phpunit": ">=12.5",
         "friendsofphp/php-cs-fixer": "^3.95"
     },
     "scripts": {

@@ -1,7 +1,10 @@
 composer.phar
-composer.lock
 /vendor/
 
 # PHP CS Fixer configuration
 /.php-cs-fixer.cache
 /.php-cs-fixer.php
+
+.vscode/
+.DS_STORE
+

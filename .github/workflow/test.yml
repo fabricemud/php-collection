@@ -1,50 +1,33 @@
-name: PHPUnit
+name: tests
 
 on:
   push:
-    branches: [main, master]
+    branches: [ main, develop ]
   pull_request:
-  workflow_dispatch:
-    inputs:
-      php_version:
-        description: "Version de PHP (vide = toute la matrice)"
-        required: false
-        default: ""
-        type: choice
-        options:
-          - "8.4"
-          - "8.5"
+    branches: [ main, develop ]
 
 jobs:
-  tests:
+  phpunit:
+    name: PHPUnit (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
 
     strategy:
-      fail-fast: false
       matrix:
-        php: ['8.4', '8.5']
-        dependencies: [highest, lowest]
-
-    name: PHP ${{ matrix.php }} (${{ matrix.dependencies }})
-
-    # En lancement manuel, filtre sur la version choisie (si renseignée)
-    if: ${{ inputs.php_version == '' || inputs.php_version == matrix.php }}
+        php: ['8.4', '8.5', '8.6'] # Vous pouvez ajouter 8.5 plus tard
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout du code
+        uses: actions/checkout@v4
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: mbstring
-          coverage: none
-          tools: composer
+          extensions: mbstring, xml, json, ctype, tokenizer # Adaptez selon vos besoins
+          coverage: xdebug # Optionnel, pour la couverture de code
 
-      - name: Install dependencies
-        uses: ramsey/composer-install@v3
-        with:
-          dependency-versions: ${{ matrix.dependencies }}
+      - name: Installation des dépendances Composer
+        run: composer install --prefer-dist --no-progress --no-interaction
 
-      - name: Run PHPUnit
-        run: vendor/bin/phpunit
+      - name: Exécution de PHPUnit
+        run: composer test

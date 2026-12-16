@@ -1,6 +1,6 @@
 {
     "name": "fabricemud/collection",
-    "description": "fata manipulation in a collection class",
+    "description": "data manipulation in a collection class",
     "type": "library",
     "license": "MIT",
     "autoload": {

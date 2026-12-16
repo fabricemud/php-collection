@@ -10,11 +10,7 @@ return (new Config())
     ->setRules([
         '@auto' => true
     ])
-    // 💡 by default, Fixer looks for `*.php` files excluding `./vendor/` - here, you can groom this config
+    ->setCacheFile('vendor/cache/.php-cs-fixer.cache')
     ->setFinder(
-        (new Finder())
-            // 💡 root folder to check
-            ->in(__DIR__)
-            
-    )
-;
+        (new Finder())->in(__DIR__)
+    );

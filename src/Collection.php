@@ -4,9 +4,14 @@ namespace Fabricemud\Collection;
 
 class Collection implements \ArrayAccess
 {
-    public function __construct(protected array $items = []) {}
+    protected array $items = [];
 
-    public function newInstance(array $items = []): static
+    public function __construct(Collection|array $items = [])
+    {
+        $this->items = $items instanceof static ? $items->toArray() : $items;
+    }
+
+    public function newInstance(Collection|array $items = []): static
     {
         return new static($items);
     }
@@ -42,6 +47,11 @@ class Collection implements \ArrayAccess
         return $this;
     }
 
+    public function add(mixed $value): self
+    {
+        return $this->put(null, $value);
+    }
+
     public function set(mixed $key, mixed $value): self
     {
         return $this->put($key, $value);
@@ -60,6 +70,11 @@ class Collection implements \ArrayAccess
     }
 
     public function isEmpty(): bool
+    {
+        return $this->empty();
+    }
+
+    public function empty(): bool
     {
         return empty($this->toArray());
     }
@@ -87,6 +102,16 @@ class Collection implements \ArrayAccess
     public function last(): mixed
     {
         return $this->toArray()[array_key_last($this->toArray())];
+    }
+
+    public function map(?callable $callback): array
+    {
+        return array_map($callback, $this->toArray());
+    }
+
+    public function each(?callable $callback): array
+    {
+        return $this->map($callback);
     }
 
     public function pop(bool $preserve_original = false): self

@@ -1,11 +1,22 @@
-# Collection php
+# PHP Collection manipulation  
+
 [![tests](https://github.com/fabricemud/php-collection/actions/workflows/test.yml/badge.svg)](https://github.com/fabricemud/php-collection/actions/workflows/test.yml)
 [![License](http://poser.pugx.org/fabricemud/collection/license)](https://packagist.org/packages/fabricemud/collection)
 [![Total Downloads](http://poser.pugx.org/fabricemud/collection/downloads)](https://packagist.org/packages/fabricemud/collection)
 
 Maninpulation des données sous forme de collection
 
+## Installation
+
+```bash
+composer require fabricemud/collection
+```
+
 ```php
+require "vendor/autoload.php";
+
+use Fabricemud\Collection\Collection;
+
 $collection = new Collection();
 $collection->has('name'); // false
 $collection->isEmpty(); // true
@@ -22,4 +33,6 @@ $collection->get('age');  // null
 $collection->get('age', 20);  // 20
 
 $collection->toArray(); // return (array)
+
+print_r($collection->toArray());
 ```
